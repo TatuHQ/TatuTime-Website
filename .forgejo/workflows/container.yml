@@ -30,23 +30,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - name: Derive tags
-        id: tags
+      - name: Build
+        id: build
         run: |
           set -eu
-          tags="--tag $IMAGE:latest --tag $IMAGE:sha-$(git rev-parse --short=7 HEAD)"
+          refs="$IMAGE:latest $IMAGE:sha-$(git rev-parse --short=7 HEAD)"
           case "$GITHUB_REF" in
-            refs/tags/v*) v="${GITHUB_REF#refs/tags/v}"; tags="$tags --tag $IMAGE:$v --tag $IMAGE:${v%.*}" ;;
+            refs/tags/v*)
+              v="${GITHUB_REF#refs/tags/v}"
+              refs="$refs $IMAGE:$v $IMAGE:${v%.*}"
+              ;;
           esac
-          echo "args=$tags" >> "$GITHUB_OUTPUT"
+          args=""
+          for ref in $refs; do args="$args --tag $ref"; done
+          docker build --pull $args .
+          echo "refs=$refs" >> "$GITHUB_OUTPUT"
 
-      - name: Build and push
+      - name: Push
         env:
           TOKEN: ${{ secrets.REGISTRY_TOKEN }}
         run: |
           set -eu
-          docker build --pull ${{ steps.tags.outputs.args }} .
           echo "$TOKEN" | docker login "$REGISTRY" -u ci --password-stdin
-          for ref in $(docker image inspect --format '{{range .RepoTags}}{{println .}}{{end}}' $IMAGE:latest); do
-            docker push "$ref"
-          done
+          for ref in ${{ steps.build.outputs.refs }}; do docker push "$ref"; done
