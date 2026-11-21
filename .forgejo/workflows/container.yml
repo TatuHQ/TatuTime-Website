@@ -1,0 +1,52 @@
+# Forgejo port of .github/workflows/container.yml.
+#
+# The GitHub version publishes a multi-arch image (linux/amd64,linux/arm64)
+# through QEMU + buildx to GHCR. On this runner the job container is
+# unprivileged, so binfmt/QEMU is not available and the build targets the
+# server's own architecture (amd64). Images go to the Forgejo registry and are
+# authenticated with the `ci` bot token: Forgejo ignores `permissions:` and the
+# workflow token cannot write packages.
+name: Build and publish container image
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: container-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REGISTRY: 192.168.2.252:3000
+  IMAGE: 192.168.2.252:3000/tatuhq/tatutime-website
+
+jobs:
+  build:
+    runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Derive tags
+        id: tags
+        run: |
+          set -eu
+          tags="--tag $IMAGE:latest --tag $IMAGE:sha-$(git rev-parse --short=7 HEAD)"
+          case "$GITHUB_REF" in
+            refs/tags/v*) v="${GITHUB_REF#refs/tags/v}"; tags="$tags --tag $IMAGE:$v --tag $IMAGE:${v%.*}" ;;
+          esac
+          echo "args=$tags" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push
+        env:
+          TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: |
+          set -eu
+          docker build --pull ${{ steps.tags.outputs.args }} .
+          echo "$TOKEN" | docker login "$REGISTRY" -u ci --password-stdin
+          for ref in $(docker image inspect --format '{{range .RepoTags}}{{println .}}{{end}}' $IMAGE:latest); do
+            docker push "$ref"
+          done
