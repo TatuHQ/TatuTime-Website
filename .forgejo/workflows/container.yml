@@ -43,7 +43,7 @@ jobs:
           esac
           args=""
           for ref in $refs; do args="$args --tag $ref"; done
-          docker build --pull $args .
+          docker build $args .
           echo "refs=$refs" >> "$GITHUB_OUTPUT"
 
       - name: Push
