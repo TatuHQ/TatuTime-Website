@@ -19,8 +19,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REGISTRY: 192.168.2.252:3000
-  IMAGE: 192.168.2.252:3000/tatuhq/tatutime-website
+  REGISTRY: forge.ciurleo.com
+  IMAGE: forge.ciurleo.com/tatuhq/tatutime-website
 
 jobs:
   build:
