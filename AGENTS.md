@@ -2,7 +2,7 @@
 
 Repository-specific rules for the marketing site at `tatutime.com`. The shared organisation
 rules live in [`AgentRules/`](AgentRules/README.md), synced from
-[TatuAgentRules](https://github.com/TatuHQ/TatuAgentRules); this file records what is
+[TatuAgentRules](http://192.168.2.252:3000/tatuhq/TatuAgentRules); this file records what is
 specific to this repository.
 
 ## What this repository is
@@ -68,13 +68,13 @@ must never collect or process user data.
 - `push` to `main` triggers the Pages workflow and the container workflow.
 - The Pages artifact is `site/`; the custom domain lives in `site/CNAME` and in the repository's
   Pages settings.
-- The container publishes `ghcr.io/tatuhq/tatutime-website` for amd64 and arm64.
+- The container publishes `192.168.2.252:3000/tatuhq/tatutime-website` for amd64 and arm64.
 - DNS is an operator step, documented in `README.md`; do not assume it is configured in code.
 
 ## Contribution message
 
 The site must visibly encourage people to contribute to
-[`TatuHQ/TatuTime`](https://github.com/TatuHQ/TatuTime): the "Built in the
+[`TatuHQ/TatuTime`](http://192.168.2.252:3000/tatuhq/TatuTime): the "Built in the
 open" section, the GitHub navigation link, the footer links and the FAQ answer are part of the
 product story. Do not remove them in a redesign.
 

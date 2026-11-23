@@ -1,0 +1,9 @@
+# Trivy ignores take effect through .forgejo/workflows/container-scan.yml,
+# which passes this file with --ignorefile when it exists.
+#
+# caddy 2.11.9 still links golang.org/x/net v0.60.0; the fix (0.62.0) is in the
+# Go module, so it arrives with the next Caddy release, not with an image bump.
+# Re-check when Renovate offers a newer caddy tag; delete the line once the
+# scanner reports the image clean without it.
+# Review by: 2027-01-31
+CVE-2026-78661

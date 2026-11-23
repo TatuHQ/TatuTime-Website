@@ -4,6 +4,10 @@
 # beyond the web server.
 FROM caddy:2.11.9-alpine
 
+# Alpine package fixes (brotli CVE-2026-111497, curl CVE-2026-92392) land in
+# the distro repo before the next Caddy build picks them up.
+RUN apk upgrade --no-cache
+
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY site/ /srv/
 
