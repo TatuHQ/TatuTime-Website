@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: http://192.168.2.252:3000/tatuhq/actions-checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Check links, markup and assets
         run: python3 tools/check-site.py

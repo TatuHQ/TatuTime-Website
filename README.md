@@ -1,6 +1,6 @@
 # tatutime.com
 
-The marketing website for [TatuTime](https://github.com/TatuHQ/TatuTime) — a free,
+The marketing website for [TatuTime](http://192.168.2.252:3000/tatuhq/TatuTime) — a free,
 self-hosted timesheet and invoicing app for freelancers and small teams.
 
 The site is deliberately boring technology: hand-written HTML, CSS and a small vanilla-JS file.
@@ -97,9 +97,9 @@ proxy that already terminates TLS — use the default compose file there instead
 Published images (built from `main` and `v*` tags):
 
 ```
-ghcr.io/tatuhq/tatutime-website:latest
-ghcr.io/tatuhq/tatutime-website:<version>
-ghcr.io/tatuhq/tatutime-website:sha-<short>
+192.168.2.252:3000/tatuhq/tatutime-website:latest
+192.168.2.252:3000/tatuhq/tatutime-website:<version>
+192.168.2.252:3000/tatuhq/tatutime-website:sha-<short>
 ```
 
 If you choose the container, disable the Pages workflow (or leave Pages unconfigured) and point DNS
@@ -108,7 +108,7 @@ at your server instead of GitHub.
 ## Changing content
 
 - **Copy and structure:** `site/index.html`. Keep claims factual and check them against the
-  [TatuTime docs](https://github.com/TatuHQ/TatuTime/tree/main/docs).
+  [TatuTime docs](http://192.168.2.252:3000/tatuhq/TatuTime/tree/main/docs).
 - **Colour, type, spacing:** design tokens at the top of `site/css/site.css` (`--paper`, `--ink`,
   `--accent`, `--accent-text`, `--wrap`, fonts).
 - **Behaviour:** `site/js/site.js` — mobile navigation, screenshot tabs, clipboard buttons. No
@@ -130,7 +130,7 @@ at your server instead of GitHub.
 
 ## Contributing
 
-The product lives at [TatuHQ/TatuTime](https://github.com/TatuHQ/TatuTime).
+The product lives at [TatuHQ/TatuTime](http://192.168.2.252:3000/tatuhq/TatuTime).
 Bug reports, good first issues, documentation fixes and testing on your own hardware are all
 welcome there. This repository is just the shop window; the same contribution rules apply.
 

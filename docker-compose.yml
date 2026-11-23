@@ -1,7 +1,7 @@
 services:
   website:
     build: .
-    image: ghcr.io/tatuhq/tatutime-website:latest
+    image: 192.168.2.252:3000/tatuhq/tatutime-website:latest
     container_name: tatutime-website
     restart: unless-stopped
     environment:
