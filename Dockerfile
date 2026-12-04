@@ -4,8 +4,12 @@
 # beyond the web server.
 FROM caddy:2.11.9-alpine
 
-# Alpine package fixes (brotli CVE-2026-111497, curl CVE-2026-92392) land in
-# the distro repo before the next Caddy build picks them up.
+# Alpine package fixes (brotli CVE-2026-111497, curl CVE-2026-92392, and the
+# busybox/OpenSSL set the scanner finds today) land in the distro repo before
+# the next Caddy build picks them up. The upgrade must not ride a cached layer:
+# CACHE_BUSTER is the commit SHA, passed by the build and scan workflows, so
+# this step always runs against the current repository.
+ARG CACHE_BUSTER
 RUN apk upgrade --no-cache
 
 COPY Caddyfile /etc/caddy/Caddyfile

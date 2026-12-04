@@ -30,4 +30,9 @@ jobs:
         run: python3 tools/check-site.py
 
       - name: Build the container
-        run: docker build --tag tatutime-website:ci .
+        run: |
+          set -eu
+          # Feed the cache-buster so the security upgrade in the Dockerfile runs
+          # against the current Alpine repository instead of a cached layer.
+          docker build --build-arg "CACHE_BUSTER=$(git rev-parse HEAD)" \
+            --tag tatutime-website:ci .
