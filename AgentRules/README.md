@@ -1,9 +1,10 @@
 # AgentRules
 
-Organisation-wide rules for AI agents in TatuHQ repositories, synced from
-[TatuAgentRules](http://192.168.2.252:3000/tatuhq/TatuAgentRules). **Do not edit files
-here**: the next sync overwrites them — change them in the source repository instead. Rules
-specific to one repository belong in that repository's own `AGENTS.md`.
+TatuTime-Website's locally maintained rules, based on the optional
+[TatuAgentRules baseline](https://forge.ciurleo.com/tatuhq/TatuAgentRules). This copy is not
+automatically synchronized; this project may selectively adopt upstream guidance and keep local
+variations. Treat these files as authoritative for this repository. Repository-specific rules also
+belong in this repository's `AGENTS.md`.
 
 ## How to use these rules
 

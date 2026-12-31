@@ -1,9 +1,10 @@
 # AI Agent Rules — TatuTime Website
 
-Repository-specific rules for the marketing site at `tatutime.com`. The shared organisation
-rules live in [`AgentRules/`](AgentRules/README.md), synced from
-[TatuAgentRules](http://192.168.2.252:3000/tatuhq/TatuAgentRules); this file records what is
-specific to this repository.
+Repository-specific rules for the marketing site at `tatutime.com`. The locally maintained rules
+live in [`AgentRules/`](AgentRules/README.md), based on the optional
+[TatuAgentRules baseline](https://forge.ciurleo.com/tatuhq/TatuAgentRules). They are not
+automatically synchronized; this project may selectively adopt upstream guidance and keep local
+variations. This file records additional requirements specific to this repository.
 
 ## What this repository is
 
